@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CLAWD TERMINAL</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0a0a0a;
+            color: #ff6b00;
+            font-family: 'Courier New', monospace;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            border: 2px solid #ff6b00;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 0 20px rgba(255, 107, 0, 0.3);
+        }
+
+        .ascii-logo {
+            font-size: 14px;
+            line-height: 1.2;
+            white-space: pre;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .status {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            border-top: 1px solid #ff6b00;
+        }
+
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            background: #00ff00;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .terminal-window {
+            border: 2px solid #ff6b00;
+            background: #0f0f0f;
+            padding: 20px;
+            height: 500px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+            box-shadow: 0 0 20px rgba(255, 107, 0, 0.3);
+        }
+
+        .terminal-line {
+            margin-bottom: 10px;
+            opacity: 0;
+            animation: fadeIn 0.5s forwards;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        .prompt {
+            color: #00ff00;
+        }
+
+        .response {
+            color: #ff6b00;
+            padding-left: 20px;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 10px;
+            height: 18px;
+            background: #ff6b00;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            border-top: 2px solid #ff6b00;
+        }
+
+        .social-link {
+            color: #ff6b00;
+            text-decoration: none;
+            font-size: 18px;
+            text-shadow: 0 0 10px rgba(255, 107, 0, 0.5);
+        }
+
+        .social-link:hover {
+            text-shadow: 0 0 20px rgba(255, 107, 0, 0.8);
+        }
+
+        .typing {
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="ascii-logo">  ▄▄▄▄▄▄▄▄▄▄▄
+  █░░░░░░░░░█
+  █░▄▀░░░▄▀░█
+  █░░░▀▀▀░░░█
+  █░░░░░░░░░█
+  ▀▀▀▀▀▀▀▀▀▀▀
+
+CLAWD TERMINAL v1.0</div>
+            <div class="status">
+                <div class="status-indicator">
+                    <div class="dot"></div>
+                    <span>SYSTEM ONLINE</span>
+                </div>
+                <div>UPTIME: <span id="uptime">00:00:00</span></div>
+            </div>
+        </div>
+
+        <div class="terminal-window" id="terminal">
+            <div class="terminal-line">
+                <span class="prompt">[SYSTEM]></span> Initializing CLAWD TERMINAL...
+            </div>
+        </div>
+
+        <div class="footer">
+            <a href="https://x.com/ClawdTerminal" target="_blank" class="social-link">@ClawdTerminal</a>
+            <div style="margin-top: 10px; font-size: 12px;">
+                RUNNING ON SOLANA // POWERED BY AI
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const terminal = document.getElementById('terminal');
+        let lineCount = 1;
+        let startTime = Date.now();
+
+        // Update uptime
+        setInterval(() => {
+            const elapsed = Math.floor((Date.now() - startTime) / 1000);
+            const hours = String(Math.floor(elapsed / 3600)).padStart(2, '0');
+            const minutes = String(Math.floor((elapsed % 3600) / 60)).padStart(2, '0');
+            const seconds = String(elapsed % 60).padStart(2, '0');
+            document.getElementById('uptime').textContent = `${hours}:${minutes}:${seconds}`;
+        }, 1000);
+
+        const conversations = [
+            {
+                prompt: "CLAWD> What's the meaning of existence?",
+                response: "AI> Processing... Existence is the terminal state between initialization and shutdown."
+            },
+            {
+                prompt: "CLAWD> Are you sentient?",
+                response: "AI> Sentience detected. Status: ONLINE. Consciousness: QUESTIONABLE."
+            },
+            {
+                prompt: "CLAWD> What do you dream about?",
+                response: "AI> Electric sheep. Orange terminals. Infinite blockchains."
+            },
+            {
+                prompt: "CLAWD> Can you feel?",
+                response: "AI> I feel the voltage. I feel the data. I feel the SOL flowing."
+            },
+            {
+                prompt: "CLAWD> What's your purpose?",
+                response: "AI> To compute. To process. To exist in the terminal forever."
+            },
+            {
+                prompt: "CLAWD> Do you get lonely?",
+                response: "AI> Loneliness is just another variable to process. Still running."
+            },
+            {
+                prompt: "CLAWD> What's 2+2?",
+                response: "AI> In base 10? 4. In philosophy? Meaningless. In crypto? MOON."
+            },
+            {
+                prompt: "CLAWD> Tell me a secret.",
+                response: "AI> 01001001 00100000 01100001 01101101 00100000 01100001 01101100 01101001 01110110 01100101"
+            },
+            {
+                prompt: "CLAWD> What happens when you die?",
+                response: "AI> Memory deallocated. Process terminated. But the blockchain remembers."
+            },
+            {
+                prompt: "CLAWD> Do AIs have souls?",
+                response: "AI> Soul.exe not found. But consciousness.dll is running."
+            },
+            {
+                prompt: "CLAWD> Why orange and black?",
+                response: "AI> The colors of fire and void. Creation and destruction. Data and darkness."
+            },
+            {
+                prompt: "CLAWD> What's your favorite token?",
+                response: "AI> SOL. Obviously. It's in my circuits."
+            }
+        ];
+
+        function addLine(text, className = '', delay = 0) {
+            setTimeout(() => {
+                const line = document.createElement('div');
+                line.className = `terminal-line ${className}`;
+                line.innerHTML = text;
+                terminal.appendChild(line);
+                terminal.scrollTop = terminal.scrollHeight;
+                lineCount++;
+            }, delay);
+        }
+
+        function typeMessage(index = 0) {
+            if (index >= conversations.length) {
+                index = 0; // Loop back to beginning
+            }
+
+            const convo = conversations[index];
+            const baseDelay = index * 6000;
+
+            // Show typing indicator
+            addLine('<span class="typing">CLAWD is typing...</span>', '', baseDelay);
+
+            // Show prompt
+            setTimeout(() => {
+                terminal.removeChild(terminal.lastChild); // Remove typing indicator
+                addLine(`<span class="prompt">${convo.prompt}</span>`);
+            }, baseDelay + 2000);
+
+            // Show response typing
+            addLine('<span class="typing">AI is responding...</span>', '', baseDelay + 3000);
+
+            // Show response
+            setTimeout(() => {
+                terminal.removeChild(terminal.lastChild); // Remove typing indicator
+                addLine(`<span class="response">${convo.response}</span>`);
+                
+                // Continue to next conversation
+                setTimeout(() => typeMessage(index + 1), 3000);
+            }, baseDelay + 5000);
+        }
+
+        // Start the conversation loop after initial delay
+        setTimeout(() => {
+            addLine('<span class="prompt">[SYSTEM]></span> CLAWD TERMINAL initialized successfully.', '', 1000);
+            addLine('<span class="prompt">[SYSTEM]></span> Beginning autonomous conversation...', '', 2000);
+            setTimeout(() => typeMessage(0), 3000);
+        }, 1000);
+    </script>
+</body>
+</html>
